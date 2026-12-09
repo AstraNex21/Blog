@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>My Blog</title>
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="./" class="brand" id="home-link">
+        <span class="brand-title" id="blog-title">My Blog</span>
+        <span class="brand-subtitle" id="blog-subtitle">Thoughts, notes, and tutorials.</span>
+      </a>
+      <div class="header-actions">
+        <button type="button" class="btn btn-ghost" id="theme-toggle" aria-label="Toggle theme">Dark</button>
+        <button type="button" class="btn btn-primary hidden" id="new-post-btn">+ New Post</button>
+        <button type="button" class="btn btn-ghost" id="auth-btn">Author Sign In</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container main-content">
+    <div id="setup-banner" class="banner hidden" role="status">
+      <strong>Demo Mode:</strong> Add your Supabase URL and Anon Key in <code>config.js</code> to load live posts from your Supabase free-tier database.
+    </div>
+
+    <div id="status-message" class="status-message hidden" role="alert"></div>
+
+    <!-- List View -->
+    <section id="list-view">
+      <div class="toolbar">
+        <input
+          type="search"
+          id="search-input"
+          class="search-input"
+          placeholder="Search posts..."
+          aria-label="Search posts"
+        />
+        <div id="tag-filters" class="tag-filters"></div>
+      </div>
+
+      <div id="posts-grid" class="posts-grid">
+        <p class="muted">Loading posts...</p>
+      </div>
+    </section>
+
+    <!-- Single Post View -->
+    <article id="post-view" class="post-view hidden">
+      <button type="button" class="btn btn-ghost back-btn" id="back-btn">&larr; All posts</button>
+      <header class="post-header">
+        <div class="post-meta" id="post-meta"></div>
+        <h1 id="post-title"></h1>
+        <div class="post-tags" id="post-tags"></div>
+        <div class="post-author-actions hidden" id="post-author-actions">
+          <button type="button" class="btn btn-ghost" id="edit-post-btn">Edit</button>
+          <button type="button" class="btn btn-danger" id="delete-post-btn">Delete</button>
+        </div>
+      </header>
+      <div id="post-body" class="post-body"></div>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <span>Powered by Supabase Free Tier</span>
+    </div>
+  </footer>
+
+  <!-- Auth Modal -->
+  <dialog id="auth-dialog" class="modal">
+    <form id="auth-form" class="modal-form">
+      <div class="modal-header">
+        <h2>Author Sign In</h2>
+        <button type="button" class="btn btn-ghost" data-close-dialog="auth-dialog">&times;</button>
+      </div>
+      <p class="muted">Sign in with your Supabase Auth email &amp; password to create or edit posts.</p>
+      <label class="field">
+        <span>Email</span>
+        <input type="email" id="auth-email" required placeholder="you@example.com" />
+      </label>
+      <label class="field">
+        <span>Password</span>
+        <input type="password" id="auth-password" required placeholder="••••••••" />
+      </label>
+      <p id="auth-error" class="error-text hidden"></p>
+      <div class="modal-actions">
+        <button type="button" class="btn btn-ghost" data-close-dialog="auth-dialog">Cancel</button>
+        <button type="submit" class="btn btn-primary">Sign In</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- Post Editor Modal -->
+  <dialog id="editor-dialog" class="modal modal-wide">
+    <form id="editor-form" class="modal-form">
+      <div class="modal-header">
+        <h2 id="editor-heading">New Post</h2>
+        <button type="button" class="btn btn-ghost" data-close-dialog="editor-dialog">&times;</button>
+      </div>
+      <input type="hidden" id="edit-post-id" />
+      <label class="field">
+        <span>Title</span>
+        <input type="text" id="edit-title" required placeholder="Post title" />
+      </label>
+      <label class="field">
+        <span>Slug</span>
+        <input type="text" id="edit-slug" required placeholder="my-post-slug" />
+      </label>
+      <label class="field">
+        <span>Excerpt</span>
+        <input type="text" id="edit-excerpt" placeholder="Short summary shown on the home page" />
+      </label>
+      <label class="field">
+        <span>Tags (comma-separated)</span>
+        <input type="text" id="edit-tags" placeholder="javascript, supabase, notes" />
+      </label>
+      <label class="field">
+        <span>Content (Markdown supported)</span>
+        <textarea id="edit-content" rows="12" required placeholder="# Heading&#10;&#10;Write your blog post here..."></textarea>
+      </label>
+      <label class="checkbox-field">
+        <input type="checkbox" id="edit-published" checked />
+        <span>Published (visible to everyone)</span>
+      </label>
+      <p id="editor-error" class="error-text hidden"></p>
+      <div class="modal-actions">
+        <button type="button" class="btn btn-ghost" data-close-dialog="editor-dialog">Cancel</button>
+        <button type="submit" class="btn btn-primary" id="save-post-btn">Save Post</button>
+      </div>
+    </form>
+  </dialog>
+
+  <script type="module" src="./app.js"></script>
+</body>
+</html>
