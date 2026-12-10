@@ -69,6 +69,7 @@ const els = {
   sliderPrev: document.getElementById("slider-prev"),
   sliderNext: document.getElementById("slider-next"),
   sliderCard: document.getElementById("slider-card"),
+  sliderCardMedia: document.getElementById("slider-card-media"),
   sliderTitleLeft: document.getElementById("slider-title-left"),
   sliderTitleRight: document.getElementById("slider-title-right"),
   sliderCardTag: document.getElementById("slider-card-tag"),
@@ -92,6 +93,7 @@ const els = {
   postMeta: document.getElementById("post-meta"),
   postTitle: document.getElementById("post-title"),
   postTags: document.getElementById("post-tags"),
+  postMedia: document.getElementById("post-media"),
   postBody: document.getElementById("post-body"),
   postAuthorActions: document.getElementById("post-author-actions"),
   backBtn: document.getElementById("back-btn"),
@@ -116,6 +118,8 @@ const els = {
   editSlug: document.getElementById("edit-slug"),
   editExcerpt: document.getElementById("edit-excerpt"),
   editTags: document.getElementById("edit-tags"),
+  editCoverImage: document.getElementById("edit-cover-image"),
+  editCoverVideo: document.getElementById("edit-cover-video"),
   editContent: document.getElementById("edit-content"),
   editPublished: document.getElementById("edit-published"),
   editorError: document.getElementById("editor-error"),
@@ -432,11 +436,22 @@ function renderTags() {
   });
 }
 
+function renderMediaTag(post, preferMotion = true) {
+  const src = preferMotion && post.cover_video ? post.cover_video : post.cover_image;
+  if (!src) return "";
+  const safeSrc = escapeHtml(src);
+  if (/\.(mp4|webm|ogg)(\?.*)?$/i.test(src)) {
+    return `<video src="${safeSrc}" autoplay muted loop playsinline></video>`;
+  }
+  return `<img src="${safeSrc}" alt="${escapeHtml(post.title)}" loading="lazy" />`;
+}
+
 function renderSlider(animate = false) {
   const list = state.filteredPosts;
   if (!list.length) {
     els.sliderTitleLeft.innerHTML = "No";
     els.sliderTitleRight.innerHTML = "<em>Posts</em>";
+    els.sliderCardMedia.innerHTML = "";
     els.sliderCardTag.textContent = "#EMPTY";
     els.sliderCardExcerpt.textContent = "No matching posts found.";
     els.sliderIndex.textContent = "00.";
@@ -450,6 +465,7 @@ function renderSlider(animate = false) {
 
   els.sliderTitleLeft.innerHTML = formatMixedSerif(left);
   els.sliderTitleRight.innerHTML = formatMixedSerif(right);
+  els.sliderCardMedia.innerHTML = renderMediaTag(post, true);
   els.sliderCardTag.textContent = (post.tags || []).length
     ? post.tags.map((t) => `#${t.toUpperCase()}`).join(" ")
     : "#ESSAY";
@@ -479,13 +495,16 @@ function renderList() {
     .map((post, idx) => {
       const tagsText = (post.tags || []).map((t) => `#${escapeHtml(t)}`).join("  ");
       const draftHtml = !post.published ? `<span class="draft-badge">Draft</span>` : "";
+      const thumbHtml = post.cover_image
+        ? `<div class="list-row-thumb"><img src="${escapeHtml(post.cover_image)}" alt="${escapeHtml(post.title)}" loading="lazy" /></div>`
+        : `<div class="list-row-excerpt">${escapeHtml(post.excerpt || "")}</div>`;
       return `
         <button type="button" class="list-row" data-slug="${escapeHtml(post.slug)}">
           <div class="list-row-left">
             <span class="mono-label">${pad2(idx + 1)}. &mdash; ${formatDate(post.created_at).toUpperCase()}${draftHtml}</span>
             <span class="list-row-title">${formatMixedSerif(post.title)}</span>
           </div>
-          <div class="list-row-excerpt">${escapeHtml(post.excerpt || "")}</div>
+          ${thumbHtml}
           <div class="list-row-right">
             <span class="mono-label">${tagsText || "#ESSAY"}</span>
             <span class="list-row-read">&bull; READ ARTICLE</span>
@@ -542,6 +561,14 @@ function openPost(slug, pushState = true) {
   els.postTags.innerHTML = (post.tags || [])
     .map((t) => `<span class="tag-badge">#${escapeHtml(t)}</span>`)
     .join("");
+  const mediaHtml = renderMediaTag(post, true);
+  if (mediaHtml) {
+    els.postMedia.innerHTML = mediaHtml;
+    els.postMedia.classList.remove("hidden");
+  } else {
+    els.postMedia.innerHTML = "";
+    els.postMedia.classList.add("hidden");
+  }
   els.postBody.innerHTML = renderMarkdown(post.content);
 
   // Update Info Drawer
@@ -594,6 +621,8 @@ function openEditor(post = null) {
     els.editSlug.value = post.slug;
     els.editExcerpt.value = post.excerpt || "";
     els.editTags.value = (post.tags || []).join(", ");
+    els.editCoverImage.value = post.cover_image || "";
+    els.editCoverVideo.value = post.cover_video || "";
     els.editContent.value = post.content || "";
     els.editPublished.checked = Boolean(post.published);
   } else {
@@ -758,6 +787,8 @@ function bindEvents() {
         .split(",")
         .map((t) => t.trim().toLowerCase())
         .filter(Boolean),
+      cover_image: els.editCoverImage.value.trim(),
+      cover_video: els.editCoverVideo.value.trim(),
       content: els.editContent.value,
       published: els.editPublished.checked,
       author_id: state.user.id,

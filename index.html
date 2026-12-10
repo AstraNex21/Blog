@@ -92,6 +92,8 @@
         <div class="slider-title-left" id="slider-title-left"></div>
 
         <button type="button" class="viewfinder-card" id="slider-card" aria-label="Open featured post">
+          <div class="viewfinder-media" id="slider-card-media" aria-hidden="true"></div>
+          <div class="viewfinder-scrim" aria-hidden="true"></div>
           <span class="reticle reticle-tl"></span>
           <span class="reticle reticle-tr"></span>
           <span class="reticle reticle-bl"></span>
@@ -145,6 +147,7 @@
             <button type="button" class="micro-btn micro-btn-danger" id="delete-post-btn">DELETE</button>
           </div>
         </header>
+        <div id="post-media" class="post-media hidden"></div>
         <div id="post-body" class="post-body"></div>
       </div>
 
@@ -230,6 +233,14 @@
       <label class="field">
         <span>TAGS (COMMA-SEPARATED)</span>
         <input type="text" id="edit-tags" placeholder="javascript, supabase, notes" />
+      </label>
+      <label class="field">
+        <span>COVER IMAGE URL (OPTIONAL)</span>
+        <input type="text" id="edit-cover-image" placeholder="./assets/stillness.png" />
+      </label>
+      <label class="field">
+        <span>COVER MOTION / VIDEO URL (OPTIONAL)</span>
+        <input type="text" id="edit-cover-video" placeholder="./assets/stillness-loop.webp" />
       </label>
       <label class="field">
         <span>CONTENT (MARKDOWN SUPPORTED)</span>

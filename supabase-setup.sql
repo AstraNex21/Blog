@@ -8,6 +8,8 @@ create table if not exists public.posts (
   content text not null,
   tags text[] not null default '{}',
   published boolean not null default false,
+  cover_image text not null default '',
+  cover_video text not null default '',
   author_id uuid references auth.users(id) on delete set null,
   created_at timestamptz not null default now(),
   updated_at timestamptz not null default now()
@@ -72,15 +74,3 @@ create policy "Authors can delete own posts"
   for delete
   to authenticated
   using (auth.uid() = author_id);
-
--- Optional: insert a starter published post
-insert into public.posts (title, slug, excerpt, content, tags, published)
-values (
-  'Welcome to My Blog',
-  'welcome-to-my-blog',
-  'First post powered by Supabase free tier and a clean, fast frontend.',
-  E'# Hello World\n\nThis blog is connected to **Supabase** (PostgreSQL + Row Level Security).\n\n## What you can do\n\n- Add or edit posts directly in the Supabase Table Editor\n- Or sign in on this site with your Supabase Auth account to write posts in the browser\n- Filter posts by tag or search by keyword\n\n> Tip: Keep your `SUPABASE_ANON_KEY` public-safe by always keeping RLS enabled.',
-  array['announcement', 'supabase'],
-  true
-)
-on conflict (slug) do nothing;

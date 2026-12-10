@@ -486,9 +486,52 @@ body {
   color: var(--text);
   text-align: left;
   display: flex;
-  align-items: center;
-  justify-content: center;
+  align-items: flex-end;
+  justify-content: flex-start;
+  overflow: hidden;
   transition: border-color 0.4s var(--ease-editorial), transform 0.5s var(--ease-editorial);
+}
+
+.viewfinder-media {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+}
+
+.viewfinder-media img,
+.viewfinder-media video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.7s var(--ease-editorial);
+}
+
+.viewfinder-card:hover .viewfinder-media img,
+.viewfinder-card:hover .viewfinder-media video {
+  transform: scale(1.05);
+}
+
+.viewfinder-scrim {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: linear-gradient(180deg, rgba(20, 20, 18, 0.25) 0%, rgba(20, 20, 18, 0.84) 100%);
+}
+
+.viewfinder-card .reticle {
+  z-index: 3;
+}
+
+.viewfinder-inner {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  align-items: flex-start;
+  width: 100%;
 }
 
 .reticle {
@@ -515,14 +558,6 @@ body {
 .viewfinder-card:hover .reticle-tr { transform: translate(-5px, 5px); }
 .viewfinder-card:hover .reticle-bl { transform: translate(5px, -5px); }
 .viewfinder-card:hover .reticle-br { transform: translate(-5px, -5px); }
-
-.viewfinder-inner {
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-  align-items: flex-start;
-  width: 100%;
-}
 
 .viewfinder-tag {
   font-family: var(--font-mono);
@@ -572,10 +607,10 @@ body {
 .list-row {
   position: relative;
   display: grid;
-  grid-template-columns: 1.3fr 1.1fr 0.7fr;
+  grid-template-columns: 1.2fr 210px 0.8fr;
   align-items: center;
   gap: 24px;
-  padding: 22px 16px;
+  padding: 20px 16px;
   border-bottom: 1px solid var(--hairline);
   cursor: pointer;
   overflow: hidden;
@@ -586,6 +621,26 @@ body {
   border-top: none;
   color: inherit;
   width: 100%;
+}
+
+.list-row-thumb {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  border: 1px solid var(--hairline);
+  background: var(--surface);
+  overflow: hidden;
+}
+
+.list-row-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.55s var(--ease-editorial);
+}
+
+.list-row:hover .list-row-thumb img {
+  transform: scale(1.06);
 }
 
 .list-row::before {
@@ -761,6 +816,22 @@ body {
   margin-top: 16px;
   display: flex;
   gap: 8px;
+}
+
+.post-media {
+  margin-bottom: 28px;
+  border: 1px solid var(--hairline);
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  background: var(--surface);
+}
+
+.post-media img,
+.post-media video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
 }
 
 .post-body {
